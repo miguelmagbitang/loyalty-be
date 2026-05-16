@@ -1,0 +1,488 @@
+{
+  "info": {
+    "name": "Loyalty Rewards API",
+    "description": "Sample API requests for testing the loyalty rewards app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Customer Registration",
+      "item": [
+        {
+          "name": "Register Customer - John",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"phone\": \"+1-555-0101\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Customer - Jane",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Smith\",\n  \"email\": \"jane.smith@example.com\",\n  \"phone\": \"+1-555-0102\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Customer - Bob",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Bob\",\n  \"lastName\": \"Johnson\",\n  \"email\": \"bob.johnson@example.com\",\n  \"phone\": \"+1-555-0103\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "register"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Get Customer Info",
+      "item": [
+        {
+          "name": "Get Customer by ID (replace 1 with actual ID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by Email",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/email/john.doe@example.com",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "email", "john.doe@example.com"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer by Phone",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/phone/%2B1-555-0101",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "phone", "+1-555-0101"]
+            }
+          }
+        },
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Active Customers Only",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/active",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "active"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Create Point Transactions (Customer Earns Points)",
+      "item": [
+        {
+          "name": "Create Transaction for Customer 1 - 50 Points",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/customer/1?points=50",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "customer", "1"],
+              "query": [
+                {
+                  "key": "points",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction for Customer 2 - 75 Points",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/customer/2?points=75",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "customer", "2"],
+              "query": [
+                {
+                  "key": "points",
+                  "value": "75"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction for Customer 1 - 30 Points",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/customer/1?points=30",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "customer", "1"],
+              "query": [
+                {
+                  "key": "points",
+                  "value": "30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction for Customer 3 - 100 Points",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/customer/3?points=100",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "customer", "3"],
+              "query": [
+                {
+                  "key": "points",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Admin - View Pending Requests",
+      "item": [
+        {
+          "name": "Get All Pending Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/pending",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "pending"]
+            }
+          }
+        },
+        {
+          "name": "Get Pending Transactions for Customer 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/pending/customer/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "pending", "customer", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Admin - Approve Points",
+      "item": [
+        {
+          "name": "Approve Transaction 1 (replace 1 with actual transaction ID)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/1/approve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "1", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Approve Transaction 2",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/2/approve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "2", "approve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Admin - Reject Points",
+      "item": [
+        {
+          "name": "Reject Transaction 3 - Invalid Receipt",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/3/reject?notes=Invalid receipt",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "3", "reject"],
+              "query": [
+                {
+                  "key": "notes",
+                  "value": "Invalid receipt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reject Transaction 4 - Already Redeemed",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/4/reject?notes=Already redeemed",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "4", "reject"],
+              "query": [
+                {
+                  "key": "notes",
+                  "value": "Already redeemed"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. View Transaction History",
+      "item": [
+        {
+          "name": "Get All Transactions for Customer 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/customer/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "customer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Specific Transaction (replace 1 with ID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/transactions",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "transactions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Add Points Manually to Customer",
+      "item": [
+        {
+          "name": "Add 100 Points to Customer 1",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1/add-points?points=100",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1", "add-points"],
+              "query": [
+                {
+                  "key": "points",
+                  "value": "100"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Update Customer Info",
+      "item": [
+        {
+          "name": "Update Customer 1 Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Jonathan\",\n  \"lastName\": \"Doe\",\n  \"email\": \"jonathan.doe@example.com\",\n  \"phone\": \"+1-555-0199\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Deactivate/Delete Customer",
+      "item": [
+        {
+          "name": "Deactivate Customer 1",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1/deactivate",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1", "deactivate"]
+            }
+          }
+        },
+        {
+          "name": "Delete Customer 1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/customers/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "customers", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

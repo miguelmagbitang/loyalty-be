@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: loyalty-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: loyalty
+      POSTGRES_USER: loyaltyuser
+      POSTGRES_PASSWORD: loyaltypassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+
